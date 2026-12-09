@@ -21,13 +21,19 @@ const MemberSchema = new Schema(
 			default: MemberAuthType.PHONE,
 		},
 
-		membarPhone: {
+		memberPhone: {
 			type: String,
 			index: { unique: true, sparse: true },
 			required: true,
 		},
 
-		membarPassword: {
+		memberNick: {
+			type: String,
+			index: { unique: true, sparse: true },
+			required: true,
+		},
+
+		memberPassword: {
 			type: String,
 			select: false,
 			required: true,
