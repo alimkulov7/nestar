@@ -9,7 +9,6 @@ import { AuthService } from '../auth/auth.service';
 import { MemberUpdate } from '../../libs/dto/member/memberUpdate';
 import { T } from '../../libs/types/common';
 import { ViewService } from '../view/view.service';
-import { ViewInput } from '../view/viewInput';
 import { ViewGroup } from '../../libs/enums/view.enum';
 
 @Injectable()
@@ -158,7 +157,11 @@ export class MemberService {
 		return result[0];
 	}
 
-	public async updateMemberByAdmin(): Promise<string> {
-		return 'updateMemberByAdmin executed';
+	public async updateMemberByAdmin(input: MemberUpdate): Promise<Member> {
+		const result: Member | null = await this.memberModel
+			.findOneAndUpdate({ _id: input._id }, input, { new: true })
+			.exec();
+		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
+		return result;
 	}
 }
